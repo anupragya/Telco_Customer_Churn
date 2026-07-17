@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Loan Approval Engine</title>
+    <style>
+        /* Base Styles & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fcfbf9; /* Warm off-white background from your reference image */
+            color: #111111;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Container for spacing */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.05em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            transition: opacity 0.2s;
+        }
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+        .btn-cta {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .btn-cta:hover {
+            background-color: #333333;
+        }
+
+        /* Common Section Layout */
+        section {
+            padding: 8rem 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            margin-bottom: 3rem;
+        }
+        .sub-text {
+            color: #666666;
+            max-width: 600px;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Index / Interactive Predictor Section */
+        #index .hero-content {
+            text-align: center;
+            max-width: 850px;
+            margin: 2rem auto 5rem auto;
+        }
+        
+        /* Stylish, high-end headline treatment mimicking the reference image */
+        #index h1 {
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 700;
+            font-size: 4rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+        
+        /* Shifted lower with extra margins */
+        .cta-wrapper-lower {
+            margin-top: 4.5rem; 
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Interactive Simulator Box */
+        .simulator-box {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            padding: 3rem;
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            text-align: left;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+        }
+        .sim-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .slider-group label span {
+            color: #666666;
+            font-weight: 400;
+        }
+        .slider-group input[type="range"] {
+            width: 100%;
+            accent-color: #000000;
+            cursor: pointer;
+        }
+        .sim-result {
+            border-left: 1px solid rgba(0, 0, 0, 0.05);
+            padding-left: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .result-percentage {
+            font-size: 5rem;
+            font-weight: 500;
+            letter-spacing: -0.05em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Factors Section (Grid layout from reference image) */
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        .factor-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+        .factor-num {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        .factor-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Secondary Page Link Buttons */
+        .section-navigator-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: transparent;
+            color: #111111;
+            border: 1px solid #111111;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .section-navigator-btn:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            #index h1 { font-size: 2.5rem; }
+            .simulator-box { grid-template-columns: 1fr; padding: 2rem; }
+            .sim-result { border-left: none; padding-left: 0; padding-top: 2rem; border-top: 1px solid rgba(0, 0, 0, 0.05); }
+            section { padding: 4rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">🔲 SIMULATE.AI</div>
+            <ul class="nav-links">
+                <li><a href="index.html" style="font-weight: 500;">Predictor</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="btn-cta">Apply Securely</a>
+        </div>
+    </header>
+
+    <section id="index">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Simulate.<br>Predict. Approve.</h1>
+                <p class="sub-text" style="margin: 0 auto;">
+                    Adjust the risk metrics below to simulate how our neural models evaluate your credit baseline in real-time.
+                </p>
+
+                <div class="simulator-box">
+                    <div class="sim-inputs">
+                        <div class="slider-group">
+                            <label>Credit Score <span id="credit-val">700</span></label>
+                            <input type="range" id="credit" min="300" max="850" value="700" oninput="updatePrediction()">
+                        </div>
+                        <div class="slider-group">
+                            <label>Annual Income <span id="income-val">$85,000</span></label>
+                            <input type="range" id="income" min="10000" max="250000" step="5000" value="85000" oninput="updatePrediction()">
+                        </div>
+                        <div class="slider-group">
+                            <label>Debt-to-Income Ratio <span id="dti-val">30%</span></label>
+                            <input type="range" id="dti" min="5" max="75" value="30" oninput="updatePrediction()">
+                        </div>
+                    </div>
+                    <div class="sim-result">
+                        <p class="sub-text" style="margin-bottom: 0.25rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em;">Approval Probability</p>
+                        <div class="result-percentage" id="probability">78%</div>
+                        <p class="sub-text" id="status-text" style="font-size: 0.95rem; margin: 0;">Strong probability. Profile falls within optimal thresholds.</p>
+                    </div>
+                </div>
+
+                <div class="cta-wrapper-lower">
+                    <a href="contact.html" class="btn-cta" style="padding: 1rem 2.5rem; font-size: 1rem;">Run Deep Analysis</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.05);" />
+
+    <section id="factors">
+        <div class="container">
+            <h2 class="section-title">Core Evaluation Factors</h2>
+            <div class="factors-grid">
+                <div class="factor-card">
+                    <div class="factor-num">01</div>
+                    <h3>Credit Repayment History</h3>
+                    <p class="sub-text">Consistency in past credit cycles remains the highest weighted variable in modern predictive risk scoring.</p>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-num">02</div>
+                    <h3>Debt Allocation (DTI)</h3>
+                    <p class="sub-text">Simulating existing debt stress against gross monthly inflows ensures reliable long-term liquidity.</p>
+                </div>
+                <div class="factor-card">
+                    <div class="factor-num">03</div>
+                    <h3>Asset Liquidity</h3>
+                    <p class="sub-text">Real-time valuation of unencumbered capital available as emergency safety buffers.</p>
+                </div>
+            </div>
+
+            <a href="projects.html" class="section-navigator-btn">View Historical Case Studies &rarr;</a>
+        </div>
+    </section>
+
+    <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.05);" />
+
+    <section>
+        <div class="container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <div>
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">How our modeling team operates.</h2>
+                <p class="sub-text">We've mapped architectural credit parameters out of pure data patterns rather than outdated subjective criteria pools.</p>
+                <a href="about.html" class="section-navigator-btn">Meet the Core Team</a>
+            </div>
+            <div style="border-left: 1px solid rgba(0,0,0,0.05); padding-left: 4rem;">
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">Lock in metrics.</h2>
+                <p class="sub-text">Ready to finalize a true verification snapshot with an underwriter?</p>
+                <a href="contact.html" class="btn-cta" style="display: inline-block; padding: 0.8rem 1.8rem;">Submit Verified File</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function updatePrediction() {
+            const credit = parseInt(document.getElementById('credit').value);
+            const income = parseInt(document.getElementById('income').value);
+            const dti = parseInt(document.getElementById('dti').value);
+
+            document.getElementById('credit-val').innerText = credit;
+            document.getElementById('income-val').innerText = '$' + income.toLocaleString();
+            document.getElementById('dti-val').innerText = dti + '%';
+
+            let score = 0;
+            score += ((credit - 300) / 550) * 50; 
+            score += (Math.min(income, 150000) / 150000) * 30;
+            score += (1 - (dti / 75)) * 20;
+
+            let finalProbability = Math.min(Math.max(Math.round(score), 5), 99);
+            
+            let statusMessage = "";
+            if(finalProbability > 75) {
+                statusMessage = "Optimal profile. High statistical likelihood of approval.";
+            } else if(finalProbability > 45) {
+                statusMessage = "Moderate profile. Additional income verifications may be requested.";
+            } else {
+                statusMessage = "High risk threshold. Consider reducing total active revolving DTI.";
+            }
+
+            document.getElementById('probability').innerText = finalProbability + '%';
+            document.getElementById('status-text').innerText = statusMessage;
+        }
+        window.onload = updatePrediction;
+    </script>
+</body>
+</html>
